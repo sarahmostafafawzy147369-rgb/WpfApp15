@@ -1,0 +1,63 @@
+﻿<Window x:Class="WpfApp15.HomePage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp15"
+        mc:Ignorable="d"
+        Title="HomePage" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal">
+                <Label 
+                      Content="Select Product"
+                      FontStyle="Italic" 
+                       FontSize="20" 
+                        Width="140"
+                        Height="40"/>
+                <ComboBox x:Name="cmb_product"
+                    Width="150"
+                    Height="30"/>
+            </StackPanel>
+            <Label
+                Grid.Column="1"
+                Content="Qauntity" 
+                FontSize="20"
+                FontStyle="Italic"
+                Width="90"
+                Height="40"
+                Margin="-200,0,0,0"/>
+            <TextBox 
+                Grid.Column="1"
+                Width="100" 
+                Height="40"/>
+            <Button
+                Grid.Column="2"
+                Content="Add"
+                Width="100"
+                Height="40"
+                FontStyle="Italic"
+                FontSize="20"/>
+        </Grid>
+        <Grid Grid.Row="1">
+            <DataGrid
+                Width="700" 
+                Height="300">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Product Name" Width="150"/>
+                    <DataGridTextColumn Header="Product Price" Width="150"/>
+                    <DataGridTextColumn Header="CartID"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</Window>
