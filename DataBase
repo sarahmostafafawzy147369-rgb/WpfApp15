@@ -1,0 +1,40 @@
+create database OnlineStore;
+go
+use OnlineStore;
+go
+create table [User]
+(
+[User_ID]            int primary key,
+[User_name]          nvarchar(50) not null,
+User_Password        int unique not null,
+User_Email           nvarchar(50) not null,
+User_Role            nvarchar(40) check (User_Role in('Customer','Admin'))
+);
+create table Products
+(
+Produc_ID                    int primary key,
+Product_Name                 nvarchar(30) not null,
+Product_Description           nvarchar(100) not null,
+Product_Price                 int not null,
+Product_Amount               int 
+);
+create table Cart
+(
+Cart_ID           int primary key identity,
+[User_Id]         int , 
+constraint solii foreign key ([User_Id]) references [User]  on delete cascade
+);
+create table  CartItems
+(
+CartItems_ID       int primary key,
+Cart_Id            int references  Cart(Cart_ID  ),
+Product_Id         int references  Products (Produc_ID),
+Quntity             int
+);
+insert into [User] values(1,'Sarah mostafa',123456,'sarah@gamil.com','Admin');
+insert into  [User] values(2,'soli mostafa',123,'sarah@gamil.com','Customer');
+insert into Products values(1,'Chocolate','The Best Thing In The World',1500,1000);
+insert into Products values(2,'Milk','I dont Like It',100,2000);
+select * from Products;
+select*from [User];
+insert into Products values(3,'Tea','Dont Benfit',100,3000);
